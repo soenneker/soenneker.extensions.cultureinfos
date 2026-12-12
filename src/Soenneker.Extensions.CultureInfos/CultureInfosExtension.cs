@@ -33,9 +33,9 @@ public static class CultureInfosExtension
         string name = culture.Name;
 
         return name.StartsWithIgnoreCase("ar-") ||
-               name.EqualsIgnoreCase("he-IL") ||
-               name.EqualsIgnoreCase("fa-IR") ||
-               name.EqualsIgnoreCase("ur-PK");
+               (name.Length == 5 && (name.EqualsIgnoreCase("he-IL") ||
+                                     name.EqualsIgnoreCase("fa-IR") ||
+                                     name.EqualsIgnoreCase("ur-PK")));
     }
 
     /// <summary>Returns whether a day belongs to the culture's mapped weekend pattern.</summary>
