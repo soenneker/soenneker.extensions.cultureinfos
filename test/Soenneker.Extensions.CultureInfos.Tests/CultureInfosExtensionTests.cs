@@ -26,4 +26,18 @@ public sealed class CultureInfosExtensionTests : UnitTest
         await Assert.That(culture.IsWeekendDay(DayOfWeek.Friday)).IsTrue();
         await Assert.That(culture.IsWeekendDay(DayOfWeek.Sunday)).IsFalse();
     }
+
+    [Test]
+    public void Weekend_check_agrees_with_the_shared_day_set()
+    {
+        foreach (string name in new[] { "en-US", "ar-SA", "he-IL", "fa-IR", "ur-PK", "fr-FR" })
+        {
+            CultureInfo culture = CultureInfo.GetCultureInfo(name);
+            foreach (DayOfWeek day in Enum.GetValues<DayOfWeek>())
+            {
+                if (culture.IsWeekendDay(day) != culture.GetWeekendDays().Contains(day))
+                    throw new InvalidOperationException(name);
+            }
+        }
+    }
 }
